@@ -1,6 +1,7 @@
 {
   "name": "ryo",
   "version": "0.1.0",
+  "description": "An AI assistant that runs the weekly admin of a café.",
   "author": "patkusch",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/patkusch/ryo.git" },
