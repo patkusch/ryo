@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { cafe, type Decision, type BriefData } from "@/lib/ryo";
 import { Dashboard } from "./Dashboard";
 import { Briefing } from "./Briefing";
@@ -18,14 +18,18 @@ const TABS: { key: Tab; label: string }[] = [
 ];
 
 const TAB_KEYS = new Set<Tab>(["briefing", "dashboard", "action", "history", "critique"]);
-function initialTab(): Tab {
-  if (typeof window === "undefined") return "briefing";
+function tabInLink(): Tab {
   const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
   return t && TAB_KEYS.has(t) ? t : "briefing";
 }
 
+const neverChanges = () => () => {};
+
 export function AppShell() {
-  const [tab, setTab] = useState<Tab>(initialTab);
+  // The server cannot see ?tab=…, so React first draws the briefing on both sides, then the tab in the link.
+  const linkedTab = useSyncExternalStore<Tab>(neverChanges, tabInLink, () => "briefing");
+  const [pickedTab, setTab] = useState<Tab | null>(null);
+  const tab = pickedTab ?? linkedTab;
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const [brief, setBrief] = useState<BriefData | null>(null);
   const [briefStatus, setBriefStatus] = useState<"loading" | "ready" | "error">("loading");
