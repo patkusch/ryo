@@ -4,6 +4,7 @@ What changed and when, newest first. This project does not have numbered release
 
 ## 2026-12
 
+- On the temperature chart, the last label was cut off and the axis title ran into the numbers above it.
 - A link straight to a tab, such as `?tab=dashboard`, drew the page wrongly first, threw it away and drew it again.
 - Pressing the button twelve times on one Monday filled Ryo's memory with that one week and pushed out the earlier ones.
 - If the model gave its confidence as 86 instead of 0.86, the screen would have said 8600%.

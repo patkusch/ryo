@@ -89,8 +89,8 @@ export function AreaLine({
 }: {
   data: { temp: number; iced: number }[];
 }) {
-  const W = 620, H = 260, padL = 46, padB = 34, padT = 12;
-  const plotH = H - padB - padT, plotW = W - padL - 8;
+  const W = 620, H = 272, padL = 46, padR = 20, padB = 46, padT = 12;
+  const plotH = H - padB - padT, plotW = W - padL - padR;
   const maxY = 60;
   const xs = data.map((d) => d.temp);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
@@ -110,7 +110,7 @@ export function AreaLine({
       </defs>
       {yticks.map((t) => (
         <g key={t}>
-          <line x1={padL} x2={W - 8} y1={py(t)} y2={py(t)} stroke="var(--color-line)" strokeDasharray="3 5" />
+          <line x1={padL} x2={W - padR} y1={py(t)} y2={py(t)} stroke="var(--color-line)" strokeDasharray="3 5" />
           <text x={padL - 10} y={py(t) + 4} textAnchor="end" fontSize="11" fill="var(--color-muted)" className="tnum">{t}%</text>
         </g>
       ))}
@@ -120,9 +120,9 @@ export function AreaLine({
         <circle key={d.temp} cx={px(d.temp)} cy={py(d.iced)} r="3" fill={BLUE} />
       ))}
       {data.filter((_, i) => i % 1 === 0).map((d) => (
-        <text key={d.temp} x={px(d.temp)} y={H - 12} textAnchor="middle" fontSize="10.5" fill="var(--color-muted)" className="tnum">{d.temp}°C</text>
+        <text key={d.temp} x={px(d.temp)} y={H - 28} textAnchor="middle" fontSize="10.5" fill="var(--color-muted)" className="tnum">{d.temp}°C</text>
       ))}
-      <text x={(padL + W) / 2} y={H - 1} textAnchor="middle" fontSize="10.5" fill="var(--color-faint)">Daily max temperature</text>
+      <text x={(padL + W - padR) / 2} y={H - 8} textAnchor="middle" fontSize="10.5" fill="var(--color-faint)">Daily max temperature</text>
     </svg>
   );
 }
