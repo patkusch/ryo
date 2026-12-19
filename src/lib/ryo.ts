@@ -17,6 +17,7 @@ export interface Item {
   leadTimeDays: number;
   weeklyVelocity: number; // avg units/week over trailing 13w
   trendPct: number; // week-over-week velocity change
+  served?: "iced" | "hot"; // left out for food, tins, and drinks sold both ways
   shelfPosition?: "eye-level" | "mid" | "low";
 }
 
@@ -93,12 +94,12 @@ export const forecast = {
 };
 
 export const items: Item[] = [
-  { id: "iml", name: "Iced Matcha Latte", category: "Matcha Drinks", price: 5.4, cost: 1.35, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 612, trendPct: 9, shelfPosition: "eye-level" },
-  { id: "hml", name: "Hot Matcha Latte", category: "Matcha Drinks", price: 5.2, cost: 1.3, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 274, trendPct: -11 },
-  { id: "sml", name: "Strawberry Matcha Latte", category: "Seasonal", price: 6.1, cost: 1.9, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 188, trendPct: 41 },
+  { id: "iml", served: "iced", name: "Iced Matcha Latte", category: "Matcha Drinks", price: 5.4, cost: 1.35, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 612, trendPct: 9, shelfPosition: "eye-level" },
+  { id: "hml", served: "hot", name: "Hot Matcha Latte", category: "Matcha Drinks", price: 5.2, cost: 1.3, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 274, trendPct: -11 },
+  { id: "sml", served: "iced", name: "Strawberry Matcha Latte", category: "Seasonal", price: 6.1, cost: 1.9, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 188, trendPct: 41 },
   { id: "dm", name: "Dirty Matcha (Espresso)", category: "Matcha Drinks", price: 5.8, cost: 1.55, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 143, trendPct: 6 },
   { id: "hoji", name: "Hojicha Oat Latte", category: "Matcha Drinks", price: 5.2, cost: 1.4, currentStock: 0, unit: "servings", leadTimeDays: 2, weeklyVelocity: 96, trendPct: 3 },
-  { id: "yms", name: "Yuzu Matcha Soda", category: "Seasonal", price: 5.5, cost: 1.25, currentStock: 0, unit: "servings", leadTimeDays: 3, weeklyVelocity: 61, trendPct: 18 },
+  { id: "yms", served: "iced", name: "Yuzu Matcha Soda", category: "Seasonal", price: 5.5, cost: 1.25, currentStock: 0, unit: "servings", leadTimeDays: 3, weeklyVelocity: 61, trendPct: 18 },
 
   { id: "bsc", name: "Black Sesame Cookie", category: "Pastry", price: 3.8, cost: 0.72, currentStock: 40, unit: "units", leadTimeDays: 1, weeklyVelocity: 132, trendPct: 4, shelfPosition: "low" },
   { id: "mc", name: "Matcha Cookie", category: "Pastry", price: 3.6, cost: 0.68, currentStock: 55, unit: "units", leadTimeDays: 1, weeklyVelocity: 301, trendPct: 12, shelfPosition: "mid" },
@@ -219,6 +220,13 @@ export const prepPlan = {
 
 export const SAFETY = 1.15;
 
+/** What this week's weather does to demand for an item, in percent. */
+export function demandLift(item: Item): number {
+  if (item.served === "iced") return weather.icedLiftPct;
+  if (item.served === "hot") return weather.hotDragPct;
+  return 0;
+}
+
 export function suggestedOrder(item: Item, demandLiftPct = 0) {
   const lifted = item.weeklyVelocity * (1 + demandLiftPct / 100);
   const leadBuffer = (lifted / 7) * item.leadTimeDays;
@@ -333,8 +341,7 @@ export const moves: Move[] = [
 for (const m of moves) {
   if (m.order) {
     const it = itemById(m.itemId);
-    const lift = m.type === "stock_up" && it.category !== "Retail" ? weather.icedLiftPct : 0;
-    const o = suggestedOrder(it, lift);
+    const o = suggestedOrder(it, demandLift(it));
     m.order = { suggested: o.suggested, estCost: o.estCost };
   }
 }

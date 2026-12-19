@@ -24,3 +24,12 @@ test("the average on the revenue chart is the average of the chart", () => {
   const mean = ryo.dailyRevenue.reduce((sum, d) => sum + d.value, 0) / ryo.dailyRevenue.length;
   assert.equal(ryo.dailyRevenueMean, Math.round(mean));
 });
+
+test("hot weather lifts iced drinks, lowers hot ones and leaves food alone", () => {
+  const lift = (id) => ryo.demandLift(ryo.itemById(id));
+  assert.equal(lift("iml"), ryo.weather.icedLiftPct);
+  assert.equal(lift("sml"), ryo.weather.icedLiftPct);
+  assert.equal(lift("hml"), ryo.weather.hotDragPct);
+  assert.equal(lift("mc"), 0);
+  assert.equal(lift("tin"), 0);
+});
