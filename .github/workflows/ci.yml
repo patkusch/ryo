@@ -28,6 +28,8 @@ jobs:
       # the agent client falls back to the mock when ANTHROPIC_API_KEY is unset.
       - name: lint
         run: npm run lint
+      - name: test
+        run: npm test
       # Standalone: next typegen writes the LayoutProps/PageProps globals into
       # .next/types, then tsc checks the whole project without a build.
       - name: typecheck

@@ -79,7 +79,7 @@ export interface DaypartRow {
 }
 
 export const forecast = {
-  totalUnits: 1240,
+  totalUnits: 1496, // the sum of the dayparts below; a test checks it
   icedShare: 0.71,
   busiest: { name: "Lunch", units: 486, window: "12:00–14:30" },
   backtestWeeks: 8,
