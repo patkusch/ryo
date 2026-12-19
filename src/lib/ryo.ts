@@ -144,7 +144,7 @@ export const dailyRevenueMean = 874;
 export const dailyRevenue: { label: string; value: number }[] = (() => {
   const shape = [0.72, 1.18, 0.96, 1.22, 0.78, 0.86, 0.7]; // Mon..Sun
   const out: { label: string; value: number }[] = [];
-  const start = new Date(2026, 4, 9); // 9 May
+  const start = new Date(2026, 4, 18); // Monday 18 May, 12 weeks before this week
   for (let i = 0; i < 84; i++) {
     const wob = 1 + 0.12 * Math.sin(i * 1.3) + 0.06 * Math.sin(i * 0.5);
     const v = Math.round(dailyRevenueMean * shape[i % 7] * wob);

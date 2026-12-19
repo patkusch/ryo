@@ -12,3 +12,10 @@ test("the day's forecast is the sum of the table under it", () => {
   const iced = dayparts.reduce((sum, d) => sum + drinks(d) * d.icedShare, 0) / dayparts.reduce((sum, d) => sum + drinks(d), 0);
   assert.equal(Math.round(iced * 100), Math.round(icedShare * 100));
 });
+
+test("the 12-week revenue chart starts on a Monday and ends the day before this week", () => {
+  assert.equal(ryo.dailyRevenue.length, 84);
+  assert.equal(ryo.dailyRevenue[0].label, "18 May");
+  assert.equal(ryo.dailyRevenue.at(-1).label, "9 Aug");
+  assert.equal(new Date(2026, 4, 18).getDay(), 1);
+});

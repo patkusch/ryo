@@ -4,6 +4,7 @@ What changed and when, newest first. This project does not have numbered release
 
 ## 2026-12
 
+- The revenue chart put Monday's takings on a Saturday and stopped nine days short of this week.
 - The dashboard said 1,240 units while the table under it added up to 1,496. The two now agree, and a first set of tests (`npm test`) checks it.
 - Next.js updated to 16.5.0, the Anthropic SDK to 0.137, and other packages within their current ranges.
 
