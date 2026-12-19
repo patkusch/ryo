@@ -50,3 +50,12 @@ test("running the same week again replaces it, and only the last 12 weeks are ke
   assert.deepEqual(weeks[0], { weekOf: "week 14", moves: ["again"] });
   assert.equal(weeks[1].weekOf, "week 13");
 });
+
+test("the cookie upsell is worth what its own method says, everywhere it is mentioned", () => {
+  const move = ryo.moves.find((m) => m.itemId === "bsc");
+  const extraCookies = ryo.itemById("iml").weeklyVelocity * (0.15 - 0.07);
+  const worth = Math.round(extraCookies * ryo.itemById("bsc").price);
+  assert.equal(move.predicted.revenue, worth);
+  const card = ryo.staffCards.find((c) => c.instruction.includes("Black Sesame Cookie"));
+  for (const text of [move.impactLine, move.rationale, ryo.opinion, card.metric]) assert.match(text, new RegExp(`£${worth}\\b`));
+});

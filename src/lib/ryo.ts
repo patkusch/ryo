@@ -251,7 +251,7 @@ export function suggestedOrder(item: Item, demandLiftPct = 0) {
 // ------------------------------------------------------------------
 
 export const opinion =
-  "Ride the heat. Strawberry and iced are climbing — stock them hard. Cut the Miso Loaf back before it becomes bin liner. One clean upsell could add £430 with zero new footfall.";
+  "Ride the heat. Strawberry and iced are climbing — stock them hard. Cut the Miso Loaf back before it becomes bin liner. One clean upsell could add £186 a week with zero new footfall.";
 
 export const moves: Move[] = [
   {
@@ -278,10 +278,10 @@ export const moves: Move[] = [
     type: "promote",
     itemId: "bsc",
     title: "Attach Black Sesame Cookie to Iced Matcha",
-    impactLine: "+£430 revenue · attach rate only 7% (peers hit 19%)",
+    impactLine: "+£186 revenue this week · attach rate only 7% (peers hit 19%)",
     rationale:
-      "612 Iced Matcha Lattes go out weekly and only 7% leave with a cookie. Black Sesame pairs on flavour and it's your highest-margin pastry (81%). Lift attach to 15% and that's ~£430 a week from footfall you already have. This is the cheapest money on the board.",
-    method: "Iced Matcha volume × (target 15% − current 7% attach) × cookie contribution margin.",
+      "612 Iced Matcha Lattes go out weekly and only 7% leave with a cookie. Black Sesame pairs on flavour and it's your highest-margin pastry (81%). Lift attach to 15% and that's 49 more cookies, £186 a week, from footfall you already have. This is the cheapest money on the board.",
+    method: "Iced Matcha volume × (target 15% − current 7% attach) × cookie price.",
     evidence: [
       { label: "Anchor volume", value: "612/wk" },
       { label: "Attach now", value: "7%" },
@@ -289,7 +289,7 @@ export const moves: Move[] = [
       { label: "Target", value: "15%" },
     ],
     confidence: 0.78,
-    predicted: { revenue: 430, marginPts: 1 },
+    predicted: { revenue: 186, marginPts: 1 },
   },
   {
     id: "m3",
@@ -461,7 +461,7 @@ export const staffCards: StaffCard[] = [
     title: "The one upsell that matters",
     instruction:
       "When someone orders an Iced Matcha Latte, offer the Black Sesame Cookie — “these two are made for each other.” Don't ask ‘anything else?’ — name the cookie.",
-    metric: "Attach rate is 7%. Target 15%. Worth ~£430/wk.",
+    metric: "Attach rate is 7%. Target 15%. Worth £186/wk.",
   },
   {
     title: "Strawberry Matcha — don't run dry",
