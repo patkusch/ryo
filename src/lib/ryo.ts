@@ -213,6 +213,12 @@ export const prepPlan = {
   note: "Size the afternoon prep to the forecast above, not the lunch peak — the standing 15:00 surplus window is what over-production looks like from the outside.",
 };
 
+/** The model is asked for 0 to 1, but nothing stops it from answering 86 for 86%. */
+export function asConfidence(value: number): number {
+  const share = value > 1 ? value / 100 : value;
+  return Math.min(1, Math.max(0, share));
+}
+
 // ------------------------------------------------------------------
 //  Order Quantity Engine
 //  Suggested = (AvgWeekly × Safety) − CurrentStock + LeadTimeBuffer

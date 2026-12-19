@@ -1,6 +1,6 @@
 import "server-only";
 import {
-  cafe, items, itemById, demandLift, suggestedOrder, weather, forecast,
+  cafe, items, asConfidence, itemById, demandLift, suggestedOrder, weather, forecast,
   moves as mockMoves, opinion as mockOpinion, staffCards as mockStaff, social as mockSocial,
   type Move, type MoveType,
 } from "@/lib/ryo";
@@ -105,7 +105,7 @@ function withOrders(raw: Omit<Move, "id" | "order">[]): Move[] {
     .slice(0, 5)
     .map((m, i) => {
       const it = itemById(m.itemId);
-      const move: Move = { ...m, id: `m${i + 1}`, evidence: (m.evidence ?? []).slice(0, 4) };
+      const move: Move = { ...m, id: `m${i + 1}`, confidence: asConfidence(m.confidence), evidence: (m.evidence ?? []).slice(0, 4) };
       if (m.type === "stock_up") {
         const o = suggestedOrder(it, demandLift(it));
         move.order = { suggested: o.suggested, estCost: o.estCost };

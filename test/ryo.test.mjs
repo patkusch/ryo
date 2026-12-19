@@ -33,3 +33,10 @@ test("hot weather lifts iced drinks, lowers hot ones and leaves food alone", () 
   assert.equal(lift("mc"), 0);
   assert.equal(lift("tin"), 0);
 });
+
+test("a confidence from the model always lands between 0 and 1", () => {
+  assert.equal(ryo.asConfidence(0.86), 0.86);
+  assert.equal(ryo.asConfidence(86), 0.86); // written as a percentage
+  assert.equal(ryo.asConfidence(250), 1);
+  assert.equal(ryo.asConfidence(-1), 0);
+});
