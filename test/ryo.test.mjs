@@ -40,3 +40,13 @@ test("a confidence from the model always lands between 0 and 1", () => {
   assert.equal(ryo.asConfidence(250), 1);
   assert.equal(ryo.asConfidence(-1), 0);
 });
+
+test("running the same week again replaces it, and only the last 12 weeks are kept", () => {
+  const week = (n) => ({ weekOf: `week ${n}`, moves: [] });
+  let weeks = [];
+  for (let n = 1; n <= 14; n++) weeks = ryo.keepWeek(weeks, week(n));
+  weeks = ryo.keepWeek(weeks, { ...week(14), moves: ["again"] });
+  assert.equal(weeks.length, 12);
+  assert.deepEqual(weeks[0], { weekOf: "week 14", moves: ["again"] });
+  assert.equal(weeks[1].weekOf, "week 13");
+});

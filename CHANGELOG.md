@@ -4,6 +4,7 @@ What changed and when, newest first. This project does not have numbered release
 
 ## 2026-12
 
+- Pressing the button twelve times on one Monday filled Ryo's memory with that one week and pushed out the earlier ones.
 - If the model gave its confidence as 86 instead of 0.86, the screen would have said 8600%.
 - In hot weather, suggested orders for hot lattes and pastries were raised by 22% as if they were iced drinks. Hot drinks now go down, and food stays the same.
 - The average line on the revenue chart was drawn above the real average of the days shown.

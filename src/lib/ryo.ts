@@ -219,6 +219,11 @@ export function asConfidence(value: number): number {
   return Math.min(1, Math.max(0, share));
 }
 
+/** Newest week first, each week once, twelve at most. */
+export function keepWeek<W extends { weekOf: string }>(weeks: W[], latest: W): W[] {
+  return [latest, ...weeks.filter((w) => w.weekOf !== latest.weekOf)].slice(0, 12);
+}
+
 // ------------------------------------------------------------------
 //  Order Quantity Engine
 //  Suggested = (AvgWeekly × Safety) − CurrentStock + LeadTimeBuffer

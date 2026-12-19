@@ -1,7 +1,7 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
-import { history, lastWeekScore, type Move } from "@/lib/ryo";
+import { history, keepWeek, lastWeekScore, type Move } from "@/lib/ryo";
 
 // File-based memory store. Persists each week's recommendations so the loop is
 // real: last week's predictions vs. outcomes feed into this week's reasoning.
@@ -31,10 +31,9 @@ export function memoryContext(): string {
 export async function remember(weekOf: string, moves: Move[]): Promise<void> {
   try {
     const mem = await read();
-    mem.weeks = [
-      { weekOf, generatedAt: new Date().toISOString(), moves: moves.map((m) => ({ type: m.type, itemId: m.itemId, title: m.title })) },
-      ...mem.weeks,
-    ].slice(0, 12);
+    mem.weeks = keepWeek(mem.weeks, {
+      weekOf, generatedAt: new Date().toISOString(), moves: moves.map((m) => ({ type: m.type, itemId: m.itemId, title: m.title })),
+    });
     await fs.mkdir(path.dirname(MEM_PATH), { recursive: true });
     await fs.writeFile(MEM_PATH, JSON.stringify(mem, null, 2));
   } catch {
