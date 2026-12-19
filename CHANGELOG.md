@@ -4,6 +4,7 @@ What changed and when, newest first. This project does not have numbered release
 
 ## 2026-12
 
+- Baking fewer banana loaves was shown as saving £190 a week. It saves 40 loaves at £1.42 each, which is £57, out of £62 wasted now.
 - The cookie upsell was shown as worth £430 a week. Its own method gives 49 more cookies at £3.80, which is £186, and that is now the figure everywhere.
 - On the temperature chart, the last label was cut off and the axis title ran into the numbers above it.
 - A link straight to a tab, such as `?tab=dashboard`, drew the page wrongly first, threw it away and drew it again.

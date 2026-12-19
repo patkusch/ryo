@@ -296,18 +296,18 @@ export const moves: Move[] = [
     type: "cut",
     itemId: "mbl",
     title: "Cut Miso Banana Loaf bake by a third",
-    impactLine: "−£190 waste · selling 96/wk, baking 140",
+    impactLine: "−£57 waste · selling 96/wk, baking 140",
     rationale:
       "You bake ~140 loaves and sell 96 — the rest goes home as staff-eats or bin. Velocity is down 8% and it sits in prime eye-level space it hasn't earned. Drop the bake to 100 and reclaim both the money and the shelf. See the merchandising note — this loaf is the case's biggest offender.",
-    method: "Trailing waste rate × unit cost, cross-checked against 13w velocity decline.",
+    method: "Loaves not baked (140 − 100) × £1.42 unit cost, cross-checked against 13w velocity decline.",
     evidence: [
       { label: "Baked", value: "~140/wk" },
       { label: "Sold", value: "96/wk" },
       { label: "Trend", value: "−8%" },
-      { label: "Waste cost", value: "£190/wk" },
+      { label: "Waste cost", value: "£62/wk" },
     ],
     confidence: 0.82,
-    predicted: { wasteSaved: 190, marginPts: 1 },
+    predicted: { wasteSaved: 57, marginPts: 1 },
   },
   {
     id: "m4",

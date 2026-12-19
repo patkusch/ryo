@@ -59,3 +59,14 @@ test("the cookie upsell is worth what its own method says, everywhere it is ment
   const card = ryo.staffCards.find((c) => c.instruction.includes("Black Sesame Cookie"));
   for (const text of [move.impactLine, move.rationale, ryo.opinion, card.metric]) assert.match(text, new RegExp(`£${worth}\\b`));
 });
+
+test("the loaf saving is the loaves not baked, at what they cost", () => {
+  const move = ryo.moves.find((m) => m.itemId === "mbl");
+  const loaf = ryo.itemById("mbl");
+  const [baked, target] = [140, 100];
+  const saved = Math.round((baked - target) * loaf.cost);
+  assert.equal(move.predicted.wasteSaved, saved);
+  assert.match(move.impactLine, new RegExp(`£${saved} waste`));
+  const wasted = Math.round((baked - loaf.weeklyVelocity) * loaf.cost);
+  assert.equal(move.evidence.find((e) => e.label === "Waste cost").value, `£${wasted}/wk`);
+});
