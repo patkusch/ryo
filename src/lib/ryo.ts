@@ -140,19 +140,21 @@ export const weatherCurve = [
 ];
 
 // 12 weeks of daily revenue, generated deterministically (stable saw-tooth).
-export const dailyRevenueMean = 874;
+const typicalDay = 874; // scaled by the shape of the week below
 export const dailyRevenue: { label: string; value: number }[] = (() => {
   const shape = [0.72, 1.18, 0.96, 1.22, 0.78, 0.86, 0.7]; // Mon..Sun
   const out: { label: string; value: number }[] = [];
   const start = new Date(2026, 4, 18); // Monday 18 May, 12 weeks before this week
   for (let i = 0; i < 84; i++) {
     const wob = 1 + 0.12 * Math.sin(i * 1.3) + 0.06 * Math.sin(i * 0.5);
-    const v = Math.round(dailyRevenueMean * shape[i % 7] * wob);
+    const v = Math.round(typicalDay * shape[i % 7] * wob);
     const d = new Date(start.getTime() + i * 86400000);
     out.push({ label: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), value: v });
   }
   return out;
 })();
+
+export const dailyRevenueMean = Math.round(dailyRevenue.reduce((sum, d) => sum + d.value, 0) / dailyRevenue.length);
 
 // Unit economics — margin by item, with matcha input-cost scenarios.
 export interface UnitEcon {

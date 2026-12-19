@@ -19,3 +19,8 @@ test("the 12-week revenue chart starts on a Monday and ends the day before this 
   assert.equal(ryo.dailyRevenue.at(-1).label, "9 Aug");
   assert.equal(new Date(2026, 4, 18).getDay(), 1);
 });
+
+test("the average on the revenue chart is the average of the chart", () => {
+  const mean = ryo.dailyRevenue.reduce((sum, d) => sum + d.value, 0) / ryo.dailyRevenue.length;
+  assert.equal(ryo.dailyRevenueMean, Math.round(mean));
+});
