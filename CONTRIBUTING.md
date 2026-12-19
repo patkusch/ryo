@@ -8,6 +8,7 @@ Small, focused changes are welcome. Open an issue first for anything large, so n
 npm ci --no-audit --no-fund
 npm run lint
 npm run typecheck
+npm test
 npm run build
 ```
 
